@@ -1,12 +1,12 @@
-# EveJS DLSS5 + ReShade 0.5.9
+# EveJS DLSS5 + ReShade 0.5.17
 
-The combined package includes ReShade, RenoDX integration and the DLSS5 client guard. Do not install a second ReShade proxy over it. Launcher integration requires **EveJS Launcher 1.0.53 or later**.
+The combined package includes ReShade, RenoDX integration and the DLSS5 client guard. Do not install a second ReShade proxy over it. Launcher integration requires **EveJS Launcher 1.0.76 or later**.
 
 DLSS5 owns its installation, profile preparation and rendering behavior through the public mod interface. It is not tied to a particular EveJS server version; the physical EVE client build requirement below still applies.
 
 ## Requirements
 
-- A working local EveJS installation and physical EVE client build **3396210**.
+- A working local EveJS installation and an exact reviewed physical EVE client build **3396210** or **24.02 / 3724492**.
 - 64-bit Windows with Windows PowerShell 5.1.
 - Hardware compatible with the retained DLSS5/RenoDX payload. Neural Rendering was tested in EVE on an RTX 5090 with NVIDIA driver 617.14. Other hardware and driver combinations are not established by that test.
 - Internet for missing first-install archives. Valid materialized cache files
@@ -64,7 +64,7 @@ location from that setup. `Verify-DLSS5.bat` checks installation files.
   rendering effect; Frame Generation is a separate setting.
 - Physical F6 affects the foreground client. Synthetic toggles target the
   process-owned window through the retained native bridge.
-- On build 3724492 in local 0.5.17, moving into DLSS does not force NR ON.
+- On build 3724492 in 0.5.17, moving into DLSS does not force NR ON.
   OFF or unknown preference stays OFF; a known ON choice may be restored after
   confirmation. The reviewed 3396210 routes retain their earlier entry behavior.
 - Saved DLSS startup preserves the persisted NR preference, including OFF. For

@@ -1,20 +1,32 @@
-# Install DLSS5 + ReShade 0.5.13
+# Install DLSS5 + ReShade 0.5.17
 
 **Use these steps if you play through EveJS Launcher. ReShade is already included.**
 
-You need a working EveJS setup on Windows and **EveJS Launcher 1.0.76 or newer**. This mod supports EVE client build **3396210**.
+Use a working EveJS setup on Windows and **EveJS Launcher 1.0.76 or newer**.
+This package supports the exact reviewed EVE client builds **3396210** and
+**24.02 / 3724492**; unknown build/executable pairs and changed patch targets are
+rejected.
 
-Version 0.5.13 fixes current RenoDX Neural Rendering startup-state detection and updates ReShade to 6.8.0.11. The mod helper normalizes private profiles to F6; Launcher 1.0.78 supplies the separate fix for its direct launch path. NVIDIA, RenoDX and generated client-code payload bytes are unchanged. On older Launcher profiles, use the NR toggle key shown by RenoDX (it may still be NUM PLUS).
+Version 0.5.17 fixes returning from Original/ReShade diagnostic controls to DLSS5
+without weakening archive checks. It also corrects the localized NR preference
+descriptions for 3724492. Native DLSS/FG libraries and the reviewed NR runtime
+remain unchanged from 0.5.16.
 
-**Already have 0.5.8 through 0.5.12?** Close all EVE clients, open **Mods**, then use the gold **Update** button on the DLSS5 row. Let the launcher finish. If the row was previously off after a failed install, switch it on after the update and check for **CONFIGURED ON** before launching again. Keep your recovery backups. The steps below are for a new install or a manual upgrade from 0.5.7.
+Validated on EveJS **261130.2**, Windows Native and RTX 5090: normal combined pilot
+entry, DX12 rendering, native DLSS controls, FG, NR evaluations and acknowledged
+internal OFF/ON re-arm during a quality change. Physical Home/F6 input was not
+confirmed by this QA pass. Docker client rendering and Linux/Proton are not
+qualified by this result.
 
-This package supports both known build 3396210 client variants, including the client used with EveJS 0.12.9, and compatible client archives changed by other mods. It accepts the `eve.js` and `evejs-repo` server package names. If another mod changed one of the same two EVE code entries, the installer stops and leaves the client untouched until that specific conflict is resolved.
-
-**Known limitation:** automatic NR synchronization during graphics changes can refuse safely. Before switching away from DLSS, physically turn NR OFF using F6 when configured, or the NR toggle key shown by RenoDX. The exact tested download retains its historical local-candidate labels; it was approved for publication without a rebuild.
+On 3724492, entering DLSS does not force NR ON: OFF/unknown stays OFF; a known ON
+choice may be restored after acknowledgement. For NR ON at startup, save DLSS
+selected, close the client, enable NR for its private profile, then restart it.
+Keep original client backups and the install journal; install/disable/removal are
+global to the selected physical client.
 
 ## 1. Download the mod
 
-Click **[Download EveJS-DLSS5-0.5.13.zip](https://github.com/V0nCleef/EveJS-DLSS5/releases/download/v0.5.13/EveJS-DLSS5-0.5.13.zip)**.
+Click **[Download EveJS-DLSS5-0.5.17.zip](https://github.com/V0nCleef/EveJS-DLSS5/releases/download/v0.5.17/EveJS-DLSS5-0.5.17.zip)**.
 
 Save it somewhere you can find, such as **Downloads**.
 
@@ -77,7 +89,7 @@ Updating the launcher alone does **not** update DLSS5 0.5.7. It also does not ad
 
 **Neural Rendering is the extra visual effect. It is separate from DLSS upscaling and Frame Generation.** It is not a promise of higher FPS.
 
-**Local 0.5.17 / build 3724492:** selecting DLSS does not automatically turn NR
+**Build 3724492:** selecting DLSS does not automatically turn NR
 on. OFF or unknown stays OFF; a known ON choice may be restored after confirmation.
 For startup NR ON, save DLSS selected, close the client, enable NR in that private
 profile's Configure form, then restart. Starting with another upscaler confirms
