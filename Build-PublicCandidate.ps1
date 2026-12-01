@@ -203,7 +203,7 @@ foreach ($relative in $shippingFiles) {
 }
 
 $descriptor = [IO.File]::ReadAllText((Get-SafePackagePath 'evejs-launcher.mod.json'), $utf8) | ConvertFrom-Json
-if ([int]$descriptor.schemaVersion -ne 3 -or $descriptor.id -ne 'evejs-dlss5' -or $descriptor.version -ne '0.5.16' -or
+if ([int]$descriptor.schemaVersion -ne 3 -or $descriptor.id -ne 'evejs-dlss5' -or $descriptor.version -ne '0.5.17' -or
     $descriptor.kind -cne 'client-package' -or $descriptor.activation.strategy -cne 'client_package' -or
     [int]$descriptor.launcherApi.version -ne 1 -or $descriptor.launcherApi.minLauncherVersion -cne '1.0.76' -or
     $descriptor.launcherApi.helper.runtime -cne 'powershell' -or
@@ -216,9 +216,9 @@ Assert-Pin 'EveJS-Integration\payload-manifest.json' (Get-ManagerPin $managerTex
 Assert-Pin 'EveJS-Integration\payload-manifest-evejs129.json' (Get-ManagerPin $managerText 'AlternatePayloadManifestSha256')
 Assert-Pin 'EveJS-Integration\payload-manifest-3724492.json' (Get-ManagerPin $managerText 'Build3724492PayloadManifestSha256')
 $manifest = [IO.File]::ReadAllText((Get-SafePackagePath 'EveJS-Integration\payload-manifest.json'), $utf8) | ConvertFrom-Json
-if ([int]$manifest.schemaVersion -ne 5 -or $manifest.integrationVersion -ne '0.5.16' -or $manifest.generator.id -cne 'evejs-code-ccp-v13-local-source-v1') { throw 'Unexpected payload manifest identity.' }
+if ([int]$manifest.schemaVersion -ne 5 -or $manifest.integrationVersion -ne '0.5.17' -or $manifest.generator.id -cne 'evejs-code-ccp-v13-local-source-v1') { throw 'Unexpected payload manifest identity.' }
 $alternateManifest = [IO.File]::ReadAllText((Get-SafePackagePath 'EveJS-Integration\payload-manifest-evejs129.json'), $utf8) | ConvertFrom-Json
-if ([int]$alternateManifest.schemaVersion -ne 5 -or $alternateManifest.integrationVersion -ne '0.5.16' -or
+if ([int]$alternateManifest.schemaVersion -ne 5 -or $alternateManifest.integrationVersion -ne '0.5.17' -or
     [int]$alternateManifest.clientBuild -ne [int]$manifest.clientBuild -or
     @($alternateManifest.files).Count -ne @($manifest.files).Count -or
     ($alternateManifest.artifacts | ConvertTo-Json -Depth 16 -Compress) -cne ($manifest.artifacts | ConvertTo-Json -Depth 16 -Compress) -or
@@ -232,7 +232,7 @@ if ($alternateGuard.Count -ne 1 -or
     throw 'The alternate client archive is not the reviewed EveJS 0.12.9 variant.'
 }
 $newManifest = [IO.File]::ReadAllText((Get-SafePackagePath 'EveJS-Integration\payload-manifest-3724492.json'), $utf8) | ConvertFrom-Json
-if ([int]$newManifest.schemaVersion -ne 5 -or $newManifest.integrationVersion -cne '0.5.16' -or
+if ([int]$newManifest.schemaVersion -ne 5 -or $newManifest.integrationVersion -cne '0.5.17' -or
     [int]$newManifest.clientBuild -ne 3724492 -or $newManifest.generator.id -cne $manifest.generator.id -or
     ($newManifest.artifacts | ConvertTo-Json -Depth 16 -Compress) -cne ($manifest.artifacts | ConvertTo-Json -Depth 16 -Compress) -or
     ($newManifest.generator.tools | ConvertTo-Json -Depth 16 -Compress) -cne ($manifest.generator.tools | ConvertTo-Json -Depth 16 -Compress)) {

@@ -99,7 +99,7 @@ function Assert-PublicPayloadManifestContract {
     if ([int]$Manifest.schemaVersion -ne 5) {
         throw "Unsupported public payload schemaVersion '$($Manifest.schemaVersion)'."
     }
-    if (-not ([string]$Manifest.integrationVersion).Equals('0.5.16', [StringComparison]::Ordinal)) {
+    if (-not ([string]$Manifest.integrationVersion).Equals('0.5.17', [StringComparison]::Ordinal)) {
         throw "Unsupported public integrationVersion '$($Manifest.integrationVersion)'."
     }
     if ([int]$Manifest.clientBuild -notin @(3396210, 3724492)) {
@@ -493,7 +493,7 @@ function Get-VerifiedPublicArtifact {
             -Uri ([string]$Artifact.url) `
             -OutFile $staged `
             -TimeoutSec 900 `
-            -Headers @{ 'User-Agent' = 'EveJS-DLSS5/0.5.16' } | Out-Null
+            -Headers @{ 'User-Agent' = 'EveJS-DLSS5/0.5.17' } | Out-Null
         Assert-PublicFileRecord -Path $staged -Record $Artifact -Label "Downloaded artifact '$($Artifact.id)'" | Out-Null
         Move-StagedFileIntoPlace -StagedPath $staged -Destination $destination
     } finally {
@@ -719,8 +719,14 @@ function Initialize-EveJSPublicClientGuard {
             throw 'The client guard cannot find exactly one recorded original code.ccp backup.'
         }
         $operation = $operations[0]
-        if (-not ([string]$liveRecord.sha256).Equals([string]$operation.installedSha256, [StringComparison]::OrdinalIgnoreCase) -or
-            [Int64]$liveRecord.bytes -ne [Int64]$operation.installedBytes) {
+        # A diagnostic profile can deliberately disable clientGuard while the
+        # installation remains active. Require that profile's exact live bytes;
+        # accepting either original or installed bytes would hide user drift.
+        $guardEnabled = Test-ComponentEnabled -ProfileName (Get-ManifestProfile $active) -Component 'clientGuard'
+        $expectedLiveHash = if ($guardEnabled) { [string]$operation.installedSha256 } else { [string]$operation.originalSha256 }
+        $expectedLiveBytes = if ($guardEnabled) { [Int64]$operation.installedBytes } else { [Int64]$operation.originalBytes }
+        if (-not ([string]$liveRecord.sha256).Equals($expectedLiveHash, [StringComparison]::OrdinalIgnoreCase) -or
+            [Int64]$liveRecord.bytes -ne $expectedLiveBytes) {
             throw 'The installed code.ccp differs from its active journal. Restore the owned client file before preparing another version.'
         }
         $originalPath = Join-Path (Get-BackupRoot $active) ([string]$operation.backup)

@@ -1,4 +1,4 @@
-# DLSS 5 Neural Rendering + ReShade 0.5.16
+# DLSS 5 Neural Rendering + ReShade 0.5.17 (local qualification candidate)
 
 In EVE 24.02 build 3724492, use EVE's graphics menu to choose the upscaler, quality
 preset and Frame Generation. Press Home for the ReShade overlay or F6 to toggle
@@ -38,3 +38,7 @@ candidate to a live/shared client while qualification is incomplete. Installatio
 verification and removal remain owned by the mod's existing launcher helper and
 standalone manager. Generated client archives and copied runtime DLLs are private
 build-local files and are excluded from the package.
+
+Profile controls require the exact original archive while clientGuard is disabled
+and the exact installed archive while enabled. The local 0.5.17 candidate fixes
+returning from Original/ReShade controls without relaxing either identity check.

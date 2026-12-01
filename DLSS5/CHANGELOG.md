@@ -1,3 +1,10 @@
+# 0.5.17 - unpublished local qualification candidate
+
+- Fix Original/ReShade control transitions by verifying code.ccp against the active profile before reusing its pinned backup.
+- Reject original bytes in an enabled profile and patched bytes in a disabled profile; retain exact runtime, source, archive and backup guards.
+- Correct the publisher rejection test to cover build-specific publisher wording.
+- No client archive templates, renderer libraries or NR behavior changed. GPU acceptance remains pending.
+
 # 0.5.14 — local offline qualification candidate
 
 - Pin the reviewed Fenris-signed Python runtime for 3724492 while retaining the exact CCP contract for 3396210.

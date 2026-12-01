@@ -42,8 +42,13 @@ function Get-TestFunctions {
 # manager's parameter initialization, install dispatch, or restore code runs.
 . ([scriptblock]::Create((Get-TestFunctions -Path $managerPath -Names @(
     'Get-Sha256', 'Get-NormalizedPath', 'Assert-PathInsideRoot', 'Move-StagedFileIntoPlace', 'Register-ProfileTransactionMutation',
-    'Assert-ManifestPayloadCoverage', 'Test-ManifestMatchesPayloadMetadata'
+    'Assert-ManifestPayloadCoverage', 'Test-ManifestMatchesPayloadMetadata', 'Get-ManifestProfile', 'Test-ComponentEnabled'
 )) -join "`n"))
+# Load only the authored profile table; never execute manager initialization.
+$managerAst = [Management.Automation.Language.Parser]::ParseFile($managerPath, [ref]$null, [ref]$null)
+$profileTable = @($managerAst.FindAll({param($node) $node -is [Management.Automation.Language.AssignmentStatementAst] -and $node.Left.Extent.Text -eq '$script:ProfileComponents'}, $true))
+if ($profileTable.Count -ne 1) { throw 'Expected one manager profile table.' }
+. ([scriptblock]::Create($profileTable[0].Extent.Text))
 . $helperPath
 . ([scriptblock]::Create((Get-TestFunctions -Path $standalonePath -Names @(
     'Resolve-StandalonePhysicalPath', 'Resolve-EveJSDlss5StandaloneTarget'
@@ -104,6 +109,7 @@ function Get-PublicObservedArchiveRecord {
 }
 
 function Read-ActiveManifest { return $script:FixtureActiveManifest }
+function Get-BackupRoot { param($Manifest) return $Manifest.backupRoot }
 
 function Copy-ManifestFixture {
     return ($script:ManifestJson | ConvertFrom-Json)
@@ -455,7 +461,7 @@ try {
     }
     Invoke-Test 'Reject unsupported Python publisher' {
         $m = Copy-ManifestFixture; $m.generator.pythonRuntime.authenticode.publisher = 'Unknown'
-        Assert-Throws { Assert-PublicPayloadManifestContract $m } '*CCP publisher*'
+        Assert-Throws { Assert-PublicPayloadManifestContract $m } '*pinned valid publisher for its exact client build*'
     }
 
     Invoke-Test 'Two-stage generation verifies both stages then publishes only final' {
@@ -498,6 +504,38 @@ try {
         $g = New-GenerationFixture
         Write-FixtureBytes $g.destination $script:Stage2Bytes | Out-Null
         Initialize-EveJSPublicClientGuard -Manifest $g.manifest -File $g.file -Destination $g.destination
+        Assert-Equal 0 $script:GeneratorCalls
+    }
+    foreach ($profileName in @('DLSS5', 'Original', 'NativePlusReShade')) {
+        foreach ($liveKind in @('original', 'installed')) {
+            Invoke-Test ("Active guard requires profile-specific bytes: $profileName / $liveKind") {
+                $g = New-GenerationFixture
+                $backupRoot = Join-Path $script:CaseRoot 'original-backup'
+                $backup = Write-FixtureBytes (Join-Path $backupRoot 'code.ccp') ([IO.File]::ReadAllBytes($g.original))
+                $originalRecord = New-FixtureRecord $backup
+                $operation = [pscustomobject]@{destination='code.ccp';backup='code.ccp';originalBytes=$originalRecord.bytes;originalSha256=$originalRecord.sha256;installedBytes=$g.file.bytes;installedSha256=$g.file.sha256}
+                $script:FixtureActiveManifest = [pscustomobject]@{status='installed';profile=$profileName;integrationVersion=$g.manifest.integrationVersion;backupRoot=$backupRoot;operations=@($operation)}
+                if ($liveKind -eq 'installed') { Write-FixtureBytes $g.original $script:Stage2Bytes | Out-Null }
+                Write-FixtureBytes $g.destination $script:Stage2Bytes | Out-Null
+                if (($profileName -eq 'DLSS5') -eq ($liveKind -eq 'installed')) {
+                    Initialize-EveJSPublicClientGuard -Manifest $g.manifest -File $g.file -Destination $g.destination
+                    Assert-Equal 0 $script:GeneratorCalls
+                } else {
+                    Assert-Throws { Initialize-EveJSPublicClientGuard -Manifest $g.manifest -File $g.file -Destination $g.destination } '*differs from its active journal*'
+                    Assert-Equal 0 $script:GeneratorCalls
+                }
+            }
+        }
+    }
+    Invoke-Test 'Disabled guard still rejects a corrupt original backup before cache reuse' {
+        $g = New-GenerationFixture
+        $record = New-FixtureRecord $g.original
+        $backupRoot = Join-Path $script:CaseRoot 'original-backup'
+        Write-FixtureText (Join-Path $backupRoot 'code.ccp') 'corrupt backup' | Out-Null
+        $operation = [pscustomobject]@{destination='code.ccp';backup='code.ccp';originalBytes=$record.bytes;originalSha256=$record.sha256;installedBytes=$g.file.bytes;installedSha256=$g.file.sha256}
+        $script:FixtureActiveManifest = [pscustomobject]@{status='installed';profile='Original';integrationVersion=$g.manifest.integrationVersion;backupRoot=$backupRoot;operations=@($operation)}
+        Write-FixtureBytes $g.destination $script:Stage2Bytes | Out-Null
+        Assert-Throws { Initialize-EveJSPublicClientGuard -Manifest $g.manifest -File $g.file -Destination $g.destination } '*mismatch*'
         Assert-Equal 0 $script:GeneratorCalls
     }
     Invoke-Test 'Ensure accepts a recorded compatible archive and rejects altered receipt metadata' {
