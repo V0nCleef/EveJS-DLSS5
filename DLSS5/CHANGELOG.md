@@ -1,3 +1,10 @@
+# 0.5.17 DOCS-R1 - private metadata and documentation revision
+
+- Correct all eight localized descriptions: build 3724492 preserves NR OFF or unknown when entering DLSS; a known ON choice may be restored after acknowledgement.
+- Explain saved-DLSS startup for a private NR ON preference, non-DLSS startup forcing OFF, and separate native DLSS/FG evidence.
+- Keep version 0.5.17, every runtime/payload file and all three payload manifests byte-identical. Preserve the original candidate under its exact ZIP name and SHA256.
+- Historical entries below describe their original client/version behavior. This revision makes no new live acceptance claim and is not published.
+
 # 0.5.17 - unpublished local qualification candidate
 
 - Fix Original/ReShade control transitions by verifying code.ccp against the active profile before reusing its pinned backup.

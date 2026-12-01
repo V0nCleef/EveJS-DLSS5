@@ -72,14 +72,14 @@
           "ru": "Включить нейронный рендеринг"
         },
         "description": {
-          "en": "Saved preference for this profile. Restart its client after changing this setting. In-game F6 still changes the current session; entering DLSS from another upscaler turns Neural Rendering on.",
-          "zh_CN": "此配置的已保存偏好。更改后请重启该配置的客户端。游戏中的 F6 仍可切换当前会话；从其他缩放模式切换到 DLSS 时会启用神经渲染。",
-          "ja": "このプロファイルの保存済み設定です。変更後はクライアントを再起動してください。ゲーム内の F6 で現在のセッションを切り替えられます。別のアップスケーラーから DLSS に切り替えるとニューラルレンダリングが有効になります。",
-          "ko": "이 프로필에 저장되는 설정입니다. 변경 후 해당 클라이언트를 다시 시작하세요. 게임 내 F6는 현재 세션을 전환하며, 다른 업스케일러에서 DLSS로 전환하면 뉴럴 렌더링이 켜집니다.",
-          "fr": "Préférence enregistrée pour ce profil. Redémarrez son client après modification. F6 reste disponible en jeu ; passer d'un autre mode de mise à l'échelle à DLSS active le rendu neuronal.",
-          "de": "Gespeicherte Einstellung für dieses Profil. Starten Sie den Client nach einer Änderung neu. F6 schaltet weiterhin die aktuelle Sitzung um; beim Wechsel von einem anderen Upscaler zu DLSS wird neuronales Rendering aktiviert.",
-          "nl": "Opgeslagen voorkeur voor dit profiel. Herstart de client na een wijziging. F6 blijft de huidige sessie schakelen; bij het overschakelen van een andere upscaler naar DLSS gaat neurale rendering aan.",
-          "ru": "Сохранённая настройка этого профиля. После изменения перезапустите его клиент. F6 по-прежнему переключает текущий сеанс; переход с другого масштабирования на DLSS включает нейронный рендеринг."
+          "en": "Saved preference for this profile. Restart its client after changes. F6 toggles NR in the current session. On build 3724492, entering DLSS does not automatically enable NR: OFF or unknown stays OFF; a known ON choice may be restored after confirmation.",
+          "zh_CN": "此配置的已保存偏好。更改后请重启客户端。F6 可切换当前会话的神经渲染。在客户端构建 3724492 中，切换到 DLSS 不会自动启用神经渲染：关闭或未知状态保持关闭；已知的开启选择仅在收到确认后才可能恢复。",
+          "ja": "このプロファイルの保存済み設定です。変更後はクライアントを再起動してください。F6 は現在のセッションの NR を切り替えます。ビルド 3724492 では、DLSS への切り替えで NR は自動的に有効になりません。OFF または不明なら OFF のままです。既知の ON 設定は、確認が取れた場合に復元されることがあります。",
+          "ko": "이 프로필에 저장되는 설정입니다. 변경 후 클라이언트를 다시 시작하세요. F6는 현재 세션의 NR을 전환합니다. 빌드 3724492에서는 DLSS로 전환해도 NR이 자동으로 켜지지 않습니다. OFF 또는 알 수 없는 상태는 OFF로 유지되며, 기존 ON 선택은 확인된 경우에만 복원될 수 있습니다.",
+          "fr": "Préférence enregistrée pour ce profil. Redémarrez son client après modification. F6 bascule le NR dans la session en cours. Avec le build 3724492, passer à DLSS n’active pas automatiquement le NR : OFF ou inconnu reste OFF ; un choix ON connu peut être rétabli après confirmation.",
+          "de": "Gespeicherte Einstellung für dieses Profil. Starten Sie den Client nach Änderungen neu. F6 schaltet NR in der aktuellen Sitzung um. Bei Build 3724492 aktiviert der Wechsel zu DLSS NR nicht automatisch: OFF oder unbekannt bleibt OFF; ein bekannter Zustand ON kann nach Bestätigung wiederhergestellt werden.",
+          "nl": "Opgeslagen voorkeur voor dit profiel. Herstart de client na een wijziging. F6 schakelt NR in de huidige sessie. In build 3724492 gaat NR niet automatisch aan bij het overschakelen naar DLSS: OFF of onbekend blijft OFF; een bekende voorkeur voor ON kan na bevestiging worden hersteld.",
+          "ru": "Сохранённая настройка этого профиля. После изменения перезапустите клиент. F6 переключает NR в текущем сеансе. В сборке 3724492 переход на DLSS не включает NR автоматически: OFF или неизвестное состояние остаётся OFF; известный выбор ON может быть восстановлен после подтверждения."
         }
       }
     ]

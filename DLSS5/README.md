@@ -1,4 +1,4 @@
-# DLSS 5 Neural Rendering + ReShade 0.5.17 (local qualification candidate)
+# DLSS 5 Neural Rendering + ReShade 0.5.17 (local qualification candidate, DOCS-R1)
 
 In EVE 24.02 build 3724492, use EVE's graphics menu to choose the upscaler, quality
 preset and Frame Generation. Press Home for the ReShade overlay or F6 to toggle
@@ -8,6 +8,16 @@ The two supported build 3396210 variants retain their reviewed archive outputs.
 Build 3724492 preserves EVE's original Upscaling dropdown and uses its graphics
 apply and device-startup guards to manage renderer transitions. When you return to
 DLSS, the guard can restore the last known Neural Rendering choice for that session.
+On build 3724492, entering DLSS does not automatically enable NR. OFF or an
+unknown preference stays OFF; a known ON choice may be restored only after the
+guard confirms the requested state. The older 3396210 routes keep their reviewed
+behavior.
+
+The saved preference requires a client restart. For NR ON at startup, first save
+DLSS as the selected upscaler, close that client, enable NR for its private
+launcher profile, then restart it. A non-DLSS startup confirms NR OFF; subsequently
+selecting DLSS does not by itself turn NR on. Physical F6 can change the current
+session. Ordinary DLSS upscaling and Frame Generation remain separate from NR.
 
 The installer selects a manifest using the build number together with the exact
 executable hash, because an executable identity is shared between known builds.
@@ -22,8 +32,9 @@ old runtime; its valid Fenris signature is pinned separately by hash, size, subj
 and certificate. Build 3396210 retains its original exact CCP contract. Require
 an isolated install/verify/restore pass before live DX12/DLSS/NR acceptance.
 
-The known synthetic F6 acknowledgement and automatic NR re-arm limitation remains.
-Passing source fixtures does not establish successful live neural rendering.
+NR re-arm requires confirmation from the process-local bridge. Internal toggle
+acknowledgement and successful NR evaluations do not establish physical Home/F6
+input acceptance. Passing source fixtures alone does not establish live rendering.
 
 ## Platforms and backends
 

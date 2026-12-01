@@ -64,8 +64,13 @@ location from that setup. `Verify-DLSS5.bat` checks installation files.
   rendering effect; Frame Generation is a separate setting.
 - Physical F6 affects the foreground client. Synthetic toggles target the
   process-owned window through the retained native bridge.
-- Moving from another upscaler into DLSS requests NR ON. Saved DLSS startup keeps
-  the persisted preference, including OFF.
+- On build 3724492 in local 0.5.17, moving into DLSS does not force NR ON.
+  OFF or unknown preference stays OFF; a known ON choice may be restored after
+  confirmation. The reviewed 3396210 routes retain their earlier entry behavior.
+- Saved DLSS startup preserves the persisted NR preference, including OFF. For
+  startup NR ON, save DLSS selected, close the client, enable NR in its private
+  launcher profile and restart. Non-DLSS startup confirms NR OFF; entering DLSS
+  afterward does not automatically restore ON on build 3724492.
 - Changes while staying on DLSS preserve the latest manual NR choice.
 - If F6 or the add-on lifetime changes during the OFF settling period, the
   graphics mutation stops for a retry. A quick ON-then-OFF is detected too.

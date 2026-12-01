@@ -77,6 +77,13 @@ Updating the launcher alone does **not** update DLSS5 0.5.7. It also does not ad
 
 **Neural Rendering is the extra visual effect. It is separate from DLSS upscaling and Frame Generation.** It is not a promise of higher FPS.
 
+**Local 0.5.17 / build 3724492:** selecting DLSS does not automatically turn NR
+on. OFF or unknown stays OFF; a known ON choice may be restored after confirmation.
+For startup NR ON, save DLSS selected, close the client, enable NR in that private
+profile's Configure form, then restart. Starting with another upscaler confirms
+NR OFF, and switching to DLSS afterward does not force it on. The reviewed
+3396210 routes retain their earlier behavior.
+
 ## Optional: choose a saved setting for each profile
 
 1. Close the EVE window for that profile.
